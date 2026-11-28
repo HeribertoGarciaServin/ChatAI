@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/trainingRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ChatAI"
+            android:textColor="@color/primary"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Entrenamiento de IA"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enseña nuevas señas a ChatAI"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona la lengua de señas"
+            android:textStyle="bold"/>
+
+        <Spinner
+            android:id="@+id/spinnerTrainingLanguage"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"/>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:background="#20232D"
+            android:layout_marginTop="12dp">
+
+            <androidx.camera.view.PreviewView
+                android:id="@+id/trainingPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvTrainingStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Esperando detección de manos..."
+            android:gravity="center"
+            android:padding="10dp"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/etSignLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:hint="Letra o palabra (Ejemplo: A)"
+            android:inputType="textCapCharacters"
+            android:maxLength="80"/>
+
+        <TextView
+            android:id="@+id/tvSampleCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Muestras: 0 / 200"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginTop="16dp"/>
+
+        <ProgressBar
+            android:id="@+id/progressTraining"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="12dp"
+            android:max="200"
+            android:progress="0"
+            android:progressTint="@color/primary"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCaptureSamples"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Iniciar captura"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/primary"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStopCapture"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Detener captura"
+            android:textAllCaps="false"
+            android:enabled="false"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExportDataset"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Exportar datos CSV"
+            android:textAllCaps="false"/>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBackTraining"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="Volver"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+
+</ScrollView>
